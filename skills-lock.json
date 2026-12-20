@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "dual-provider-ef-migrations": {
+      "commit": "6ba1962512d3277f43939018064ff31214ad4a19",
+      "computedHash": "63747b82051202beb4829b14ba3f662a1b7d76ef936171ea78ae4e04c12a229e",
+      "skillPath": "skills/dual-provider-ef-migrations/SKILL.md",
+      "source": "MrGreullr/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

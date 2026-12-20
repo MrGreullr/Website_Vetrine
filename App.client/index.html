@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <!-- Modern Multi-Platform Favicon Suite -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Web App Metadata -->
+    <meta name="application-name" content="Enterprise Boilerplate" />
+    <meta name="apple-mobile-web-app-title" content="Enterprise Boilerplate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="author" content="Enterprise Platform" />
+
+    <!-- Local Fonts (Deferred non-blocking load) -->
+    <link rel="stylesheet" href="/fonts/fonts.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/fonts/fonts.css" /></noscript>
+
+    <!-- Primary SEO Metadata -->
+    <title>Enterprise Application Boilerplate — .NET 9 + React 19</title>
+    <meta data-ssr-seo="true" name="description" content="Clean, reusable, domain-agnostic enterprise application boilerplate built with .NET 9 Clean Architecture and React 19." />
+    <meta data-ssr-seo="true" name="keywords" content="enterprise, boilerplate, react 19, dotnet 9, clean architecture, tailwindcss" />
+    <meta data-ssr-seo="true" name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#0F172A" />
+
+    <!-- Open Graph Metadata -->
+    <meta data-ssr-seo="true" property="og:site_name" content="Enterprise Application Boilerplate" />
+    <meta data-ssr-seo="true" property="og:type" content="website" />
+    <meta data-ssr-seo="true" property="og:url" content="https://example.com" />
+    <meta data-ssr-seo="true" property="og:title" content="Enterprise Application Boilerplate — .NET 9 + React 19" />
+    <meta data-ssr-seo="true" property="og:description" content="Clean, reusable, domain-agnostic enterprise application boilerplate built with .NET 9 Clean Architecture and React 19." />
+    <meta data-ssr-seo="true" property="og:image" content="https://example.com/logo.svg" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card Metadata -->
+    <meta data-ssr-seo="true" name="twitter:card" content="summary_large_image" />
+    <meta data-ssr-seo="true" name="twitter:title" content="Enterprise Application Boilerplate — .NET 9 + React 19" />
+    <meta data-ssr-seo="true" name="twitter:description" content="Clean, reusable, domain-agnostic enterprise application boilerplate built with .NET 9 Clean Architecture and React 19." />
+    <meta data-ssr-seo="true" name="twitter:image" content="https://example.com/logo.svg" />
+
+    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <script data-ssr-seo="true" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://example.com/#software",
+          "name": "Enterprise Application Boilerplate",
+          "url": "https://example.com",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "All",
+          "description": "Clean, reusable, domain-agnostic enterprise application boilerplate built with .NET 9 Clean Architecture and React 19."
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://example.com/#organization",
+          "name": "Enterprise Platform",
+          "url": "https://example.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://example.com/logo.svg"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "contact@example.com",
+            "contactType": "customer service"
+          }
+        }
+      ]
+    }
+    </script>
+    <!-- Zero-FOUC Instant Theme & Language/RTL Bootstrap -->
+    <script>
+      (function() {
+        try {
+          var docEl = document.documentElement;
+          var rawLang = localStorage.getItem('ds-language-storage');
+          if (rawLang) {
+            var langParsed = JSON.parse(rawLang);
+            var activeLang = langParsed && langParsed.state && langParsed.state.language;
+            if (activeLang === 'ar' || activeLang === 'fr' || activeLang === 'en') {
+              docEl.lang = activeLang;
+              docEl.dir = activeLang === 'ar' ? 'rtl' : 'ltr';
+            }
+          }
+
+          var mode = localStorage.getItem('app_theme_mode') || 'dark';
+          var resolved = mode === 'system'
+            ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+            : mode;
+          docEl.classList.remove('light', 'dark');
+          docEl.classList.add(resolved);
+          docEl.style.colorScheme = resolved;
+          var preset = localStorage.getItem('app_theme_preset') || 'onyx';
+          docEl.setAttribute('data-theme-preset', preset);
+          var savedFont = localStorage.getItem('app_theme_font');
+          if (savedFont) {
+            docEl.style.setProperty('--font-sans', "'" + savedFont + "', 'Cairo', 'Tajawal', 'Noto Sans Arabic', sans-serif");
+          }
+
+          var activeTokensRaw = localStorage.getItem('app_theme_tokens_active');
+          if (activeTokensRaw) {
+            var parsed = JSON.parse(activeTokensRaw);
+            var tokens = parsed && parsed.tokens && parsed.mode === resolved
+              ? parsed.tokens
+              : null;
+            if (tokens) {
+              var style = docEl.style;
+              for (var prop in tokens) {
+                if (Object.prototype.hasOwnProperty.call(tokens, prop)) {
+                  style.setProperty(prop, tokens[prop]);
+                }
+              }
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+</head>
+<body class="min-h-screen bg-background font-sans antialiased text-foreground">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+/* index.css */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Playfair Display', serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --radius-sm: 0.125rem;
+    --radius-md: 0.25rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 0.75rem;
+    /* Core Semantic Theme Variables */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary-hover: var(--primary-hover);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-border-subtle: var(--border-subtle);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    /* Architectural Surfaces & Text Hierarchy */
+    --color-surface: var(--surface);
+    --color-surface-raised: var(--surface-raised);
+    --color-surface-floating: var(--surface-floating);
+    --color-text-heading: var(--text-heading);
+    --color-text-body: var(--text-body);
+    --color-text-caption: var(--text-caption);
+    /* Interactive Elevation & Shadows */
+    --shadow-sm: var(--shadow-sm);
+    --shadow-md: var(--shadow-md);
+    --shadow-lg: var(--shadow-lg);
+    --shadow-glow: var(--shadow-glow);
+}
+
+/* Default Base Theme Tokens */
+:root {
+    color-scheme: light;
+    --background: #F5F5F3;
+    --foreground: #09090B;
+    --card: #FFFFFF;
+    --card-foreground: #09090B;
+    --popover: #FFFFFF;
+    --popover-foreground: #09090B;
+    --primary: #B49025;
+    --primary-foreground: #FFFFFF;
+    --primary-hover: #987518;
+    --secondary: #0284C7;
+    --secondary-foreground: #FFFFFF;
+    --muted: #EBEAE6;
+    --muted-foreground: #71717A;
+    --accent: #EBE9E4;
+    --accent-foreground: #09090B;
+    --destructive: #DC2626;
+    --border: #D8D5CD;
+    --border-subtle: rgba(0, 0, 0, 0.08);
+    --input: #E5E3DD;
+    --ring: #B49025;
+    --radius: 0.75rem;
+    --surface: #F5F5F3;
+    --surface-raised: #FFFFFF;
+    --surface-floating: #ECEBE7;
+    --text-heading: #09090B;
+    --text-body: #27272A;
+    --text-caption: #71717A;
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 12px 30px -4px rgba(0, 0, 0, 0.1);
+    --shadow-glow: 0 0 24px rgba(180, 144, 37, 0.15);
+}
+
+.dark {
+    color-scheme: dark;
+    --background: #09090B;
+    --foreground: #F4F4F5;
+    --card: #16161B;
+    --card-foreground: #F4F4F5;
+    --popover: #16161B;
+    --popover-foreground: #F4F4F5;
+    --primary: #D4AF37;
+    --primary-foreground: #09090B;
+    --primary-hover: #E5C04A;
+    --secondary: #0EA5E9;
+    --secondary-foreground: #09090B;
+    --muted: #22222B;
+    --muted-foreground: #A1A1AA;
+    --accent: #272732;
+    --accent-foreground: #FAFAFA;
+    --destructive: #EF4444;
+    --border: #33333F;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --input: #22222B;
+    --ring: #D4AF37;
+    --radius: 0.75rem;
+    --surface: #09090B;
+    --surface-raised: #16161B;
+    --surface-floating: #22222B;
+    --text-heading: #FAFAFA;
+    --text-body: #D4D4D8;
+    --text-caption: #A1A1AA;
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 6px 18px -2px rgba(0, 0, 0, 0.65), 0 2px 6px -1px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 16px 36px -4px rgba(0, 0, 0, 0.75);
+    --shadow-glow: 0 0 28px rgba(212, 175, 55, 0.22);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-text-size-adjust: 100%;
+        background-color: var(--background);
+        color: var(--foreground);
+    }
+
+    body {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        letter-spacing: 0.01em;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-heading);
+        letter-spacing: -0.01em;
+    }
+
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] h5,
+    html[dir="rtl"] h6 {
+        font-family: 'Cairo', 'Tajawal', 'Noto Sans Arabic', var(--font-sans), system-ui, sans-serif;
+        letter-spacing: 0;
+    }
+
+    ::selection {
+        background-color: var(--secondary);
+        color: var(--secondary-foreground);
+    }
+
+    :focus-visible {
+        outline: 1px solid var(--ring);
+        outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: var(--radius-sm);
+    }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+}
+
+@layer utilities {
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .animate-luxury-shimmer {
+        animation: luxury-shimmer 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+}
+
+@keyframes luxury-shimmer {
+    0% {
+        transform: translateX(-160%) skewX(-18deg);
+    }
+    60%, 100% {
+        transform: translateX(260%) skewX(-18deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-luxury-shimmer {
+        animation: none;
+    }
+}

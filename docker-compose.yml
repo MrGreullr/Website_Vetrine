@@ -1,0 +1,90 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - DatabaseProvider=${DatabaseProvider:-PostgreSql}
+      - ConnectionStrings__DefaultConnection=${ConnectionStrings__DefaultConnection:-Host=postgres;Port=5432;Database=${POSTGRES_DB:-app_db};Username=${POSTGRES_USER:-app_user};Password=${POSTGRES_PASSWORD};}
+      - ConnectionStrings__PostgresConnection=${ConnectionStrings__PostgresConnection:-Host=postgres;Port=5432;Database=${POSTGRES_DB:-app_db};Username=${POSTGRES_USER:-app_user};Password=${POSTGRES_PASSWORD};}
+      - Jwt__Secret=${Jwt__Secret}
+      - SecuritySettings__EncryptionKey=${SecuritySettings__EncryptionKey}
+      - FrontendUrl=${FrontendUrl:-https://example.com}
+      - Seed__AdminEmail=${Seed__AdminEmail:-admin@example.com}
+      - Seed__AdminPassword=${Seed__AdminPassword}
+      - Seed__EnableAdminSeed=${Seed__EnableAdminSeed:-true}
+      - Seed__EnableSampleData=${Seed__EnableSampleData:-false}
+      - EmailSettings__UseMock=${EmailSettings__UseMock:-true}
+      - MediaSettings__ActiveProvider=${MediaSettings__ActiveProvider:-Local}
+    volumes:
+      - app-data-protection:/app/DataProtection-Keys
+      - app-uploads:/app/wwwroot/uploads
+      - app-logs:/app/App_Data/logs
+    networks:
+      - app-network
+
+  # Private PostgreSQL database; reachable from app as postgres:5432.
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-app_db}
+      POSTGRES_USER: ${POSTGRES_USER:-app_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in Environment}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    labels:
+      - traefik.enable=false
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  # Optional local SQL Server service (use only if not using an external database)
+  db:
+    profiles:
+      - with-db
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    restart: unless-stopped
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${DB_PASSWORD:-}
+      - MSSQL_PID=Express
+    volumes:
+      - mssql-data:/var/opt/mssql
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+volumes:
+  postgres-data:
+  app-data-protection:
+    name: app_data_protection
+  app-uploads:
+    name: app_uploads
+  app-logs:
+    name: app_logs
+  mssql-data:
+    name: app_mssql_data
+
+networks:
+  app-network:
+    name: app_network
+    driver: bridge

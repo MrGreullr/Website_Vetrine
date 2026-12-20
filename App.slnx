@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Tests/">
+    <Project Path="App.Unit_Tests/App.Unit_Tests.csproj" Id="f1b5a14f-12d3-4638-8806-0dbe8f4d8c2f" />
+  </Folder>
+  <Project Path="App.Application/App.Application.csproj" Id="93f99d2c-f0f0-4f0b-9976-cd86f650e3b0" />
+  <Project Path="App.client/App.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="App.Domain/App.Domain.csproj" Id="f3b699ad-fdd5-4f0d-8978-30dc79b62883" />
+  <Project Path="App.Infrastructure/App.Infrastructure.csproj" Id="5b8bbe91-40b2-4abe-b876-d96b55eedc96" />
+  <Project Path="App.Migrations.PostgreSql/App.Migrations.PostgreSql.csproj" />
+  <Project Path="App.Server/App.Server.csproj" />
+</Solution>

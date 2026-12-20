@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.5277448">
+  <PropertyGroup>
+    <StartupCommand>npm run dev</StartupCommand>
+    <JavaScriptTestRoot>src\</JavaScriptTestRoot>
+    <JavaScriptTestFramework>Vitest</JavaScriptTestFramework>
+    <!-- Allows the build (or compile) script located on package.json to run on Build -->
+    <ShouldRunBuildScript>false</ShouldRunBuildScript>
+    <ShouldRunNpmInstall>false</ShouldRunNpmInstall>
+    <!-- Folder where production build objects will be placed -->
+    <BuildOutputFolder>$(MSBuildProjectDirectory)\dist</BuildOutputFolder>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="src\components\Debug\**" />
+    <None Remove="src\components\Modules\**" />
+    <None Remove="src\features\notifications\components\**" />
+    <None Remove="src\features\Vendor\**" />
+    <TypeScriptConfiguration Remove="src\components\Debug\**" />
+    <TypeScriptConfiguration Remove="src\components\Modules\**" />
+    <TypeScriptConfiguration Remove="src\features\notifications\components\**" />
+    <TypeScriptConfiguration Remove="src\features\Vendor\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="src\components\Media\" />
+    <Folder Include="src\components\Notifications\" />
+    <Folder Include="src\features\settings\" />
+    <Folder Include="src\features\VisitorSubmissions\services\" />
+    <Folder Include="src\features\VisitorSubmissions\stores\" />
+    <Folder Include="src\features\VisitorSubmissions\types\" />
+    <Folder Include="src\Pages\Home\Components\" />
+    <Folder Include="src\Pages\Notifications\" />
+    <Folder Include="src\Pages\Settings\Components\" />
+    <Folder Include="src\Pages\VisitorSubmissions\components\" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="none">
+  <rect x="1" y="1" width="238" height="58" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="12" y="12" width="36" height="36" rx="9" fill="#E2E8F0" stroke="#0284C7" stroke-opacity="0.35" stroke-width="1" />
+  <path d="M23 38L30 21L37 38" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M25.5 32.5H34.5" stroke="#0284C7" stroke-width="2.8" stroke-linecap="round" />
+  <circle cx="30" cy="20" r="2.2" fill="#0284C7" />
+  <text x="60" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A" letter-spacing="-0.02em">ENTERPRISE</text>
+  <text x="60" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#475569" letter-spacing="0.14em">PLATFORM BOILERPLATE</text>
+</svg>

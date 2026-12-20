@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "axios": "^1.18.0",
+    "lucide-react": "^1.21.0",
+    "react-hook-form": "^7.79.0",
+    "shadcn": "^4.11.0",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.14"
+  }
+}
